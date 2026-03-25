@@ -1,0 +1,108 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}
+{% if errors %}Error: {% endif %}Find your application – Track my application
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukBackLink({
+      text: "Back",
+      href: "/index"
+    }) }}
+
+    {% if errors %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorList
+      }) }}
+    {% endif %}
+
+    <form method="post" action="/fullname" novalidate>
+
+      <h1 class="govuk-heading-l">
+        Find your application
+      </h1>
+
+    <!-- Application reference number -->
+    {{ govukInput({
+        label: {
+            text: "Application reference number",
+            classes: "govuk-label--m"
+        },
+        hint: {
+            text: "For example, ABC123456. You can find this in your confirmation email or letter."
+        },
+        id: "application-reference-number",
+        name: "applicationReferenceNumber",
+        autocomplete: "applicationReferenceNumber",
+        value: data.applicationReferenceNumber,
+        errorMessage: errors.applicationReferenceNumber if errors and errors.applicationReferenceNumber
+    }) }}
+
+    <!-- Last name -->
+    {{ govukInput({
+        label: {
+          text: "Last name",
+          classes: "govuk-label--m"
+        },
+        id: "lastName",
+        name: "lastName",
+        autocomplete: "name",
+        value: data.lastName,
+        errorMessage: errors.lastName if errors and errors.lastName
+      }) }}
+
+    <!-- DOB -->
+    {{ govukDateInput({
+    id: "dob",
+    namePrefix: "dob",
+    fieldset: {
+        legend: {
+        text: "What is your date of birth?",
+        classes: "govuk-fieldset__legend--l"
+        }
+    },
+    hint: {
+        text: "For example, 31 3 1980"
+    },
+    errorMessage: errors.dob if errors and errors.dob,
+    items: [
+        {
+        name: "day",
+        classes: "govuk-input--width-2",
+        autocomplete: "bday-day",
+        value: data['dob-day']
+        },
+        {
+        name: "month",
+        classes: "govuk-input--width-2",
+        autocomplete: "bday-month",
+        value: data['dob-month']
+        },
+        {
+        name: "year",
+        classes: "govuk-input--width-4",
+        autocomplete: "bday-year",
+        value: data['dob-year']
+        }
+    ]
+    }) }}
+
+      {{ govukButton({
+        text: "Find your application"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

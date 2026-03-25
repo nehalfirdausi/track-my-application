@@ -1,5 +1,6 @@
 {
-  "serviceName": "Service name goes here",
+  "serviceName": "Track my application",
+  "serviceDescription": "Add your description here",
   "useServiceNavigation": true,
   "plugins": {
     "govuk-frontend": {

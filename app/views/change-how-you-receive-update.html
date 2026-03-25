@@ -1,0 +1,150 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}
+{% if errors %}Error: {% endif %}Change how you receive updates – Track my application
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    {{ govukBackLink({
+      text: "Back",
+      href: "/your-application-status"
+    }) }}
+
+    {% if errors %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: errorList
+      }) }}
+    {% endif %}
+
+    <form method="post" action="/fullname" novalidate>
+
+{% from "govuk/components/checkboxes/macro.njk" import govukCheckboxes %}
+{% from "govuk/components/input/macro.njk" import govukInput %}
+
+{% set emailHtml %}
+{{ govukInput({
+  id: "contact-by-email",
+  name: "contactByEmail",
+  type: "email",
+  autocomplete: "email",
+  spellcheck: false,
+  classes: "govuk-!-width-one-third",
+  label: {
+    text: "Email address"
+  }
+}) }}
+{% endset -%}
+
+{% set phoneHtml %}
+{{ govukInput({
+  id: "contact-by-phone",
+  name: "contactByPhone",
+  type: "tel",
+  autocomplete: "tel",
+  classes: "govuk-!-width-one-third",
+  label: {
+    text: "Phone number"
+  }
+}) }}
+{% endset -%}
+
+{% set textHtml %}
+{{ govukInput({
+  id: "contact-by-text",
+  name: "contactByText",
+  type: "tel",
+  autocomplete: "tel",
+  classes: "govuk-!-width-one-third",
+  label: {
+    text: "Mobile phone number"
+  }
+}) }}
+{% endset -%}
+
+{% set postHtml %}
+{{ govukInput({
+  id: "contact-by-post",
+  name: "contactByPost",
+  type: "text",
+  classes: "govuk-!-width-one-third",
+  label: {
+    text: "Address"
+  }
+}) }}
+{% endset -%}
+
+{{ govukCheckboxes({
+  name: "contact",
+  fieldset: {
+    legend: {
+      text: "Change how you receive updates",
+      isPageHeading: true,
+      classes: "govuk-fieldset__legend--l"
+    }
+  },
+  hint: {
+    text: "Select all options that are relevant to you"
+  },
+  items: [
+    {
+      value: "email",
+      text: "Email",
+      hint: {
+        text: "We’ll send updates about your application to this address."
+      },
+      conditional: {
+        html: emailHtml
+      }
+    },
+    {
+      value: "phone",
+      text: "Phone",
+      hint: {
+        text: "We may call if we need more information."
+      },
+      conditional: {
+        html: phoneHtml
+      }
+    },
+    {
+      value: "text message",
+      text: "Text message",
+      hint: {
+        text: "We’ll send text message updates to this number."
+      },
+      conditional: {
+        html: textHtml
+      }
+    },
+    {
+      value: "post",
+      text: "Post",
+      hint: {
+        text: "We will send updates by letter to the address you used when applying."
+      },
+      conditional: {
+        html: postHtml
+      }
+    }
+  ]
+}) }}
+      {{ govukButton({
+        text: "Return to application status",
+        href: "/your-application-status"
+      }) }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}

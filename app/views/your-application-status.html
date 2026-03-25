@@ -1,0 +1,84 @@
+{% extends "layouts/main.html" %}
+
+{% from "govuk/components/input/macro.njk" import govukInput %}
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/back-link/macro.njk" import govukBackLink %}
+{% from "govuk/components/error-summary/macro.njk" import govukErrorSummary %}
+
+{% block pageTitle %}
+{% if errors and errors.fullname %}Error: {% endif %}Your application status – Track my application
+{% endblock %}
+
+
+{% block content %}
+  <div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        {{ govukBackLink({
+            text: "Back",
+            href: "/find-your-application"
+        }) }}
+
+      <h1 class="govuk-heading-l">Your application status</h1>
+
+      <h2 class="govuk-heading-m">Current status</h2>
+
+      {{ govukTag({
+        text: "In progress",
+        classes: "govuk-tag--blue govuk-!-margin-bottom-5"
+      }) }}
+
+      <h2 class="govuk-heading-m">Application details</h2>
+
+      {{ govukSummaryList({
+        rows: [
+            {
+                key: { text: "Reference number" },
+                value: { text: data.applicationReferenceNumber or "Not provided" }
+            },
+            {
+                key: { text: "Last name" },
+                value: { text: data.lastName or "Not provided" }
+            },
+            {
+                key: { text: "Date of birth" },
+                value: { text: data['dob-day'] + "/" + data['dob-month'] + "/" + data['dob-year'] if data['dob-day'] else "Not provided" }
+            },
+            {
+                key: { text: "Service type" },
+                value: { text: "Passport renewal" }
+            },
+            {
+                key: { text: "Date submitted" },
+                value: { text: "12 March 2026" }
+            },
+            {
+                key: { text: "Current stage" },
+                value: { text: "Checking your documents" }
+            },
+            {
+                key: { text: "Expected update" },
+                value: { text: "Within 5 working days" }
+            }
+        ]
+    })}}
+
+      <p class="govuk-body">
+        We are reviewing your documents. You do not need to contact us unless your details have changed.
+      </p>
+
+      <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+
+      <h2 class="govuk-heading-m">What you can do next</h2>
+
+      <p class="govuk-body">
+        You can change how you receive updates about this application.
+      </p>
+
+      {{ govukButton({
+        text: "Change how you receive updates",
+        href: "/change-how-you-receive-update"
+      }) }}
+
+    </div>
+  </div>
+{% endblock %}
